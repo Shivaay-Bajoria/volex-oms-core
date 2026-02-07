@@ -1,0 +1,26 @@
+
+services:
+    #Database
+    db:
+        image: postgres:15-alpine
+        container_name: velox_db
+        restart: always
+        environment:
+            POSTGRES_USER: ${DB_USER}
+            POSTGRES_PASSWORD: ${DB_PASSWORD}
+            POSTGRES_DB: ${DB_NAME}
+        ports:
+            - "5432:5432"
+        volumes:
+            - velox_data:/var/lib/postgressql/data
+            - ./database/schema.sql:/docker-entrypoint-initdb.d/init.sql
+
+    adminer:
+        image: adminer
+        container_name: velox_adminer
+        restart: always
+        ports:
+            - "8080:8080"
+
+volumes:
+    velox_data:
