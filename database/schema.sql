@@ -10,7 +10,8 @@ CREATE TABLE users (
     full_name VARCHAR(100),
     provider VARCHAR(50) NOT NULL,
     picture_url TEXT,
-    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
 );
 
 -- Assets Table

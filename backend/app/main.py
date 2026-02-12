@@ -1,9 +1,11 @@
 from fastapi import FastAPI
 from fastapi.params import Depends
 from sqlalchemy.orm import Session
-from app.db.session import get_db
+from app.db.session import get_db, engine
 from sqlalchemy import text
-
+from app.models import base
+from app.api.routes import auth
+base.Base.metadata.create_all(bind=engine)
 app = FastAPI(
     title="Velox OMS API",
     version="1.0.0",
@@ -30,3 +32,5 @@ def get_health(db: Session = Depends(get_db)):
         return {"database": "Disconnected",
                 "error": str(e),
             }
+
+app.include_router(auth.router, prefix="/auth", tags=["Authentication"])
