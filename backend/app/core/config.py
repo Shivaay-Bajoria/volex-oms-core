@@ -3,7 +3,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-class Settings:
+class settings:
     #Project Info
     PROJECT_NAME: str = 'Velox OMS'
     DATABASE_URL: str = os.getenv('DATABASE_URL')

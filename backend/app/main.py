@@ -5,11 +5,26 @@ from app.db.session import get_db, engine
 from sqlalchemy import text
 from app.models import base
 from app.api.routes import auth
+from fastapi.middleware.cors import CORSMiddleware
+
 base.Base.metadata.create_all(bind=engine)
 app = FastAPI(
     title="Velox OMS API",
     version="1.0.0",
     description="High-Frequency Order Management System for Quantitative Finance",
+)
+
+origins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 @app.get("/")
@@ -34,3 +49,5 @@ def get_health(db: Session = Depends(get_db)):
             }
 
 app.include_router(auth.router, prefix="/auth", tags=["Authentication"])
+
+app.include_router(auth.router, prefix="/users", tags=["Users"])

@@ -22,11 +22,11 @@ class OrderStatus(str, enum.Enum):
     REJECTED = "REJECTED"
 
 class Order(Base):
-    __tablename__ = ("orders")
+    __tablename__ = "orders"
 
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
-    user_id = Column(UUID(as_uuid=True), ForeignKey("user.id"), nullable=False)
-    asset_id = Column(Integer, ForeignKey("asset.id"), nullable=False)
+    user_id = Column(UUID(as_uuid=True), ForeignKey("users.id"), nullable=False)
+    asset_id = Column(Integer, ForeignKey("assets.id"), nullable=False)
 
     side = Column(PgEnum(OrderSide, name="order_side", create_type=False), nullable=False)
     type = Column(PgEnum(OrderType, name="order_type", create_type=False), nullable=False)
@@ -37,5 +37,6 @@ class Order(Base):
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
 
-    user = relationship("app.model.user.User", backref="orders")
-    asset = relationship("app.model.asset.Asset")
+    user = relationship("app.models.user.User", back_populates="orders")
+    asset = relationship("app.models.asset.Asset")
+    executions = relationship("app.models.execution.Execution", back_populates="order")

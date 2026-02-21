@@ -4,10 +4,10 @@ from app.models.user import User
 from app.db.session import get_db
 from app.schemas.auth import GoogleLoginRequest, Token
 from app.services.auth_service import verify_google_token
-from datetime import datetime, timedelta
+from datetime import timedelta
 from app.core.security import create_access_token
-from app.core.config import Settings
-import uuid
+from app.core.config import settings
+import requests
 
 router = APIRouter()
 
@@ -37,7 +37,7 @@ def login_with_google(request: GoogleLoginRequest, db: Session = Depends(get_db)
         db.commit()
         db.refresh(user)
 
-    access_token_expires = timedelta(minutes=Settings.ACCESS_TOKEN_EXPIRE_MINUTES)
+    access_token_expires = timedelta(minutes=int(settings.ACCESS_TOKEN_EXPIRE_MINUTES))
     access_token = create_access_token(
         data={"sub": str(user.id)},
         expires_delta=access_token_expires

@@ -13,6 +13,6 @@ class Portfolio(Base):
     quantity = Column(Numeric(20, 4), default=0)
     locked = Column(Numeric(20, 4), default=0)
 
-    user = relationship("app.model.user.User", backref="portfolio")
-    asset = relationship("app.model.asset.Asset")
+    user = relationship("app.models.user.User", backref="portfolio")
+    asset = relationship("app.models.asset.Asset")
 

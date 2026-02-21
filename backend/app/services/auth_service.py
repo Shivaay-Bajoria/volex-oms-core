@@ -1,25 +1,24 @@
-from google.oauth2 import id_token
-from google.auth.transport import requests
-from app.core.config import Settings
+import requests
+from app.core.config import settings
 import logging
 
 logger = logging.getLogger(__name__)
 
 def verify_google_token(token: str) -> dict:
     try:
-        id_info = id_token.verify_oauth2_token(
-            token,
-            requests.Request(),
-            Settings.GOOGLE_CLIENT_ID
+        response = requests.get(
+            "https://www.googleapis.com/oauth2/v3/userinfo",
+            headers={"Authorization": f"Bearer {token}"},
         )
 
-        if id_info['aud'] != Settings.GOOGLE_CLIENT_ID:
+        if response.status_code != 200:
             raise ValueError('Could not verify audience.')
 
+        user_data = response.json()
         return {
-            "email": id_info.get('email'),
-            'full_name': id_info.get('name'),
-            'picture_url': id_info.get('picture'),
+            "email": user_data.get('email'),
+            'full_name': user_data.get('name'),
+            'picture_url': user_data.get('picture'),
             'provider': 'google'
         }
 
