@@ -156,11 +156,11 @@ export default function Dashboard() {
         <div style={{
             backgroundColor: '#0b0b0b',
             color: '#e1e1e1',
-            minHeight: '100vh',
+            height: '100vh',
             fontFamily: 'Inter, sans-serif',
             display: 'flex',
             flexDirection: 'column',
-            overflow: 'hidden'
+            overflowY: 'auto'
         }}>
             {/*Live Ticker Tape*/}
             <div style={{
@@ -170,6 +170,7 @@ export default function Dashboard() {
                 overflow: 'hidden',
                 padding: '8px 0',
                 borderBottom: '1px solid #333',
+                flexShrink: 0
             }}>
                 <div className='ticker-tape'>
                     {[1, 2, 3].map((key) => (
@@ -218,7 +219,7 @@ export default function Dashboard() {
                             fontSize: '14px',
                             fontWeight: 'normal'
                         }}>
-                             Terminal
+                            Terminal
                         </span>
                     </h2>
                 </div>
@@ -433,12 +434,42 @@ export default function Dashboard() {
                 <div style={cardStyle}>
                     <div style={cardHeaderStyle}>Order Book</div>
                     <div style={{
-                        padding: '40px',
-                        textAlign: 'center',
-                        color: '#444',
-                        fontSize: '13px'
+                        overflowX: 'auto',
                     }}>
-                        No Active Orders
+                        <table style={{
+                            width: '100%',
+                            borderCollapse: 'collapse',
+                            fontSize: '13px',
+                            color: '#1e1e1e'
+                        }}>
+                            <thead>
+                                <tr style={{
+                                    color: '#888',
+                                    borderBottom: '1px solid #2a2a2d',
+                                    textAlign: 'left'
+                                }}>
+                                    <th style={{padding: '15px 20px', fontWeight: '500'}}>Order ID</th>
+                                    <th style={{padding: '15px 20px', fontWeight: '500'}}>Time</th>
+                                    <th style={{padding: '15px 20px', fontWeight: '500'}}>Symbol</th>
+                                    <th style={{padding: '15px 20px', fontWeight: '500'}}>Side</th>
+                                    <th style={{padding: '15px 20px', fontWeight: '500'}}>Status</th>
+                                    <th style={{padding: '15px 20px', fontWeight: '500', textAlign: 'right'}}>Price</th>
+                                    <th style={{padding: '15px 20px', fontWeight: '500', textAlign: 'right'}}>QTY</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {/* Currently empty. Later we will map through real orders like this:
+                                orders.map(order => <OrderRow key={order.id} data={order} />)
+                                */}
+                                
+                                {/* Empty State Message (Keep this if no orders exist) */}
+                                <tr>
+                                    <td colSpan={7} style={{ padding: '40px', textAlign: 'center', color: '#444' }}>
+                                        No orders placed yet
+                                    </td>
+                                </tr> 
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </div>

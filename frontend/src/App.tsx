@@ -1,6 +1,7 @@
 import { Routes, Route } from 'react-router-dom';
 import Login from './pages/login'     
 import Dashboard from './pages/dashboard'; 
+import Analytics from './pages/analytics';
 
 function App() {
   return (
@@ -10,6 +11,9 @@ function App() {
       
       {/* 2. Dashboard Route: Show Trading Screen */}
       <Route path="/dashboard" element={<Dashboard />} />
+
+      {/*3. Analytical Route: Show Analytical Page*/}
+      <Route path='/analytics' element={<Analytics />} />
     </Routes>
   );
 }
